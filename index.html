@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Verse Edition · Alejandro Córdova</title>
+    <meta name="theme-color" content="#070c12" />
+    <meta
+      name="description"
+      content="Cómo diseñé el frontend y amplié la API de Verse Edition. Explora el tablero, resuelve una edición simultánea y revisa una entrega desde el móvil."
+    />
+    <meta
+      property="og:image"
+      content="https://mysticc101.github.io/verse-edition-gestion/assets/portada.png"
+    />
+    <meta property="og:title" content="Verse Edition · Alejandro Córdova" />
+    <meta
+      property="og:description"
+      content="Del primer contacto a la aprobación del diseño. Una plataforma de gestión para equipos creativos."
+    />
+    <meta property="og:type" content="website" />
+    <link rel="icon" href="assets/marca.svg" />
+    <link
+      rel="preload"
+      as="font"
+      href="assets/manrope.woff2"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="style.css" />
+    <script src="tour.js" defer></script>
+  </head>
+  <body id="top">
+    <a href="#producto" class="skip">Saltar al recorrido</a>
+    <header>
+      <nav class="wrap" aria-label="Principal">
+        <a class="author" href="https://github.com/mysticc101"
+          ><img src="assets/marca.svg" width="31" height="31" alt="" />Alejandro
+          Córdova</a
+        >
+        <a href="#producto">Recorrido</a><a href="#prueba">Demo</a
+        ><a href="#ingenieria">Ingeniería</a>
+        <a
+          class="git"
+          href="https://github.com/mysticc101/verse-edition-gestion"
+          >GitHub <span aria-hidden="true">↗</span></a
+        >
+      </nav>
+    </header>
+    <main class="wrap">
+      <div class="mast">
+        <div class="ribbon" aria-hidden="true"></div>
+        <div class="label">Ascent <i></i> Plataforma de gestión</div>
+        <h1>Verse Edition</h1>
+        <p>
+          Del primer contacto a la aprobación del diseño. Desarrollé el frontend
+          y parte de la API junto al equipo de Ascent.
+        </p>
+      </div>
+      <section
+        class="gallery"
+        id="producto"
+        aria-label="Recorrido de la aplicación"
+      >
+        <div class="guide">
+          <div class="label">Explora el producto</div>
+          <div class="steps" role="group" aria-label="Pantallas de Verse">
+            <button aria-pressed="true" data-img="produccion">
+              <small>01</small>Producción
+            </button>
+            <button aria-pressed="false" data-img="lista">
+              <small>02</small>Lista
+            </button>
+            <button aria-pressed="false" data-img="seguimiento">
+              <small>03</small>Ventas
+            </button>
+            <button aria-pressed="false" data-img="revision">
+              <small>04</small>Entrega
+            </button>
+          </div>
+          <p id="summary" aria-live="polite">
+            Cada tarjeta reúne los archivos, el responsable y la fecha de
+            entrega. Las columnas muestran qué falta por revisar.
+          </p>
+          <a class="jump" href="#prueba"
+            >Probar una edición <span aria-hidden="true">↓</span></a
+          >
+        </div>
+        <figure>
+          <a
+            class="screen"
+            href="assets/produccion.webp"
+            aria-label="Ampliar captura"
+          >
+            <img
+              id="display"
+              width="1440"
+              height="810"
+              src="assets/tablero.webp"
+              alt="Tablero con cuatro etapas y tarjetas de producción"
+              fetchpriority="high"
+            />
+          </a>
+          <figcaption>
+            <span>Capturas reales · Datos ficticios</span
+            ><button id="enlarge">
+              Ampliar <span aria-hidden="true">⤢</span>
+            </button>
+          </figcaption>
+        </figure>
+      </section>
+      <section id="prueba" class="two">
+        <div>
+          <div class="label">01 <i></i> Edición simultánea</div>
+          <h2>Dos personas,<br />una misma tarea.</h2>
+          <p>
+            Estás cambiando el título de una portada. Antes de que guardes, otra
+            persona cambia el título y añade una indicación en la descripción.
+          </p>
+          <p>
+            ¿Qué título guardarías? Prueba ambas opciones y fíjate en la
+            descripción.
+          </p>
+          <button class="play" data-video="edicion">
+            Ver en la aplicación <small>00:19</small>
+          </button>
+        </div>
+        <div class="lab">
+          <div class="labhead">
+            <span class="dot"></span>Simulación local <span>VE-009</span>
+          </div>
+          <fieldset>
+            <legend>Elige el título que quieres conservar</legend>
+            <button data-choice="0" aria-pressed="false">
+              <small>Tu cambio</small>Portada de invierno · Directo
+            </button>
+            <button data-choice="1" aria-pressed="false">
+              <small>Del equipo</small>Portada para streaming
+            </button>
+          </fieldset>
+          <div class="out" aria-live="polite" aria-atomic="true">
+            <small id="stage">Versión inicial</small
+            ><strong id="result">Portada de invierno</strong>
+            <p id="note">Preparar la portada para el canal.</p>
+          </div>
+          <div class="labfoot">
+            <span id="why">Solo el título está en conflicto.</span
+            ><button id="reset" disabled>Reiniciar</button>
+          </div>
+        </div>
+      </section>
+      <section class="two delivery" id="entrega">
+        <div class="pair">
+          <button
+            class="device"
+            data-shot="movil"
+            aria-label="Ampliar el tablero móvil"
+          >
+            <img
+              alt="Tablero de producción en un teléfono"
+              src="assets/movil.webp"
+              width="1080"
+              height="2160"
+              loading="lazy"
+            />
+          </button>
+          <button
+            class="device"
+            data-shot="aprobada"
+            aria-label="Ampliar la entrega aprobada"
+          >
+            <img
+              alt="Vista del cliente con la entrega aprobada"
+              src="assets/aprobada.webp"
+              width="1080"
+              height="2160"
+              loading="lazy"
+            />
+          </button>
+        </div>
+        <div>
+          <div class="label">02 <i></i> Entrega móvil</div>
+          <h2>El cliente decide sobre una versión.</h2>
+          <p>
+            El equipo puede seguir trabajando en el tablero. Quien recibe el
+            enlace ve los archivos publicados y puede aprobarlos o pedir ajustes
+            sin entrar al panel interno.
+          </p>
+          <p>
+            Si el diseñador publica una nueva versión, una respuesta a la
+            anterior no puede aprobarla por accidente.
+          </p>
+          <button class="play" data-video="entrega">
+            Ver aprobación móvil <small>00:10</small>
+          </button>
+        </div>
+      </section>
+      <section class="two" id="ingenieria">
+        <div>
+          <div class="label">03 <i></i> Ingeniería</div>
+          <h2>Mi aportación</h2>
+          <p>
+            Diseñé la interfaz en React y TypeScript. Sobre la API inicial del
+            equipo, implementé controles de acceso por tablero, revisión de
+            cambios y publicación de entregas.
+          </p>
+          <a
+            class="jump"
+            href="https://github.com/mysticc101/verse-edition-gestion/blob/main/DECISIONES.md"
+            >Leer las decisiones técnicas <span aria-hidden="true">↗</span></a
+          >
+        </div>
+        <div class="decisions">
+          <details open>
+            <summary>¿Cómo se protege un borrador?</summary>
+            <p>
+              La interfaz conserva la edición local. Si la revisión enviada
+              quedó atrás, compara el original, el borrador y el estado actual.
+              Pregunta solo cuando ambos modificaron el mismo campo de manera
+              distinta.
+            </p>
+          </details>
+          <details>
+            <summary>¿Cómo se sincroniza el equipo?</summary>
+            <p>
+              Un cursor identifica los cambios desde la última consulta. El
+              navegador actualiza las secciones afectadas y pausa la espera
+              cuando la pestaña queda oculta. La API comprueba los permisos de
+              cada operación.
+            </p>
+          </details>
+          <details>
+            <summary>¿Cómo se comprobó?</summary>
+            <p>
+              En una ejecución local pasaron 62 pruebas de interfaz con
+              Playwright y respuestas simuladas, y 120 de backend con Vitest y
+              una base MySQL aislada. Incluyen conflictos, cambios de permisos y
+              enlaces revocados.
+            </p>
+          </details>
+          <details>
+            <summary>¿Qué se puede ver aquí?</summary>
+            <p>
+              Grabé la aplicación real en local con respuestas de API simuladas
+              y datos ficticios. La comparación interactiva reproduce la lógica
+              de un caso concreto. El código del producto y los datos del
+              negocio son privados.
+            </p>
+          </details>
+        </div>
+      </section>
+    </main>
+    <footer class="wrap">
+      <span>Alejandro Córdova</span
+      ><a href="https://github.com/mysticc101/verse-edition-gestion"
+        >Repositorio ↗</a
+      ><a href="#top">Volver arriba ↑</a>
+    </footer>
+    <dialog aria-labelledby="caption">
+      <div class="toolbar">
+        <span id="caption"></span
+        ><a
+          id="original"
+          href="assets/produccion.webp"
+          target="_blank"
+          rel="noopener"
+          >Abrir archivo ↗</a
+        ><button id="close" aria-label="Cerrar">×</button>
+      </div>
+      <div id="viewer"></div>
+    </dialog>
+  </body>
+</html>

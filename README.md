@@ -1,71 +1,59 @@
-<h1 align="center">Verse Edition · Panel de Gestión</h1>
+[![Verse Edition. Gestión de producción y entregas. Proyecto de Alejandro Córdova con Ascent.](assets/portada.png)](https://mysticc101.github.io/verse-edition-gestion/)
+
+# Verse Edition · Gestión de producción y entregas
+
+**[Explorar la aplicación sin iniciar sesión](https://mysticc101.github.io/verse-edition-gestion/)** · [Probar la edición simultánea](https://mysticc101.github.io/verse-edition-gestion/#prueba) · [Decisiones técnicas](DECISIONES.md)
+
+Verse Edition produce piezas gráficas y animaciones para creadores. Una venta puede convertirse en una tarea, pasar por varios diseñadores y llegar al cliente en distintas versiones. El reto era mantener claro **quién está trabajando en cada pedido y qué versión aprobó el cliente**.
+
+En el equipo de Ascent diseñé y desarrollé el frontend con **React y TypeScript**. Amplié la API con **Node.js, Fastify y MySQL** para resolver ediciones simultáneas, controlar accesos por tablero y separar archivos de trabajo de entregas publicadas.
+
+## Un problema que vale la pena probar
+
+Imagina que cambias el título de una tarea. Mientras escribes, otra persona modifica ese mismo título y añade instrucciones a la descripción. Si se guarda el formulario completo, alguien pierde su trabajo.
+
+Implementé una comparación entre el original, el borrador y la última revisión. El usuario elige el título y conserva las instrucciones del compañero. Estas son dos capturas de la misma operación.
+
+| 1 · Elegir entre los títulos | 2 · Comprobar la descripción |
+| --- | --- |
+| [![La interfaz pregunta qué título conservar](assets/conflicto.webp)](assets/conflicto.webp) | [![La tarea conserva el título elegido y la indicación del equipo](assets/resultado.webp)](assets/resultado.webp) |
+
+**[Ver la edición en escritorio · 19 s](https://mysticc101.github.io/verse-edition-gestion/#prueba)** · [Descargar MP4](assets/edicion.mp4)
+
+## Del pedido a la entrega
+
+| Etapa | Qué se puede comprobar |
+| --- | --- |
+| [Seguimiento comercial](assets/seguimiento.webp) | El equipo consulta el historial de cada interesado y puede crear una tarea al concretar una venta. |
+| [Tablero](assets/produccion.webp) y [lista](assets/lista.webp) | Las mismas tareas se pueden organizar por etapa o comparar por prioridad, responsable y fecha. |
+| [Trabajo en móvil](assets/movil.webp) | El tablero conserva el contexto de las columnas vecinas y permite cambiar de etapa con gestos táctiles. |
+| [Revisión del cliente](assets/revision.webp) | El destinatario accede a una versión publicada sin entrar en la cuenta del equipo. |
 
 <p align="center">
-  <strong>Sistema web interno que desarrollé junto a <a href="https://ascentcreate.com">Ascent</a> para gestionar la producción, los interesados comerciales y el equipo de <a href="https://verseedition.com/">Verse Edition</a>.</strong>
+  <a href="assets/movil.webp"><img src="assets/movil.webp" alt="Tablero móvil" width="26%"></a>
+  &nbsp;&nbsp;
+  <a href="assets/cliente.webp"><img src="assets/cliente.webp" alt="El cliente revisa la entrega" width="26%"></a>
+  &nbsp;&nbsp;
+  <a href="assets/aprobada.webp"><img src="assets/aprobada.webp" alt="La versión queda aprobada" width="26%"></a>
 </p>
 
-<p align="center">
-  <a href="https://verseedition.com/"><strong>Tienda</strong></a> ·
-  <a href="https://gestion.verseedition.com/"><strong>Panel en producción</strong></a> ·
-  <a href="assets/pc.mp4"><strong>Video PC</strong></a> ·
-  <a href="assets/cel.mp4"><strong>Video celular</strong></a> ·
-  <a href="https://ascentcreate.com"><strong>Ascent</strong></a>
-</p>
+**[Ver la aprobación en móvil · 10 s](https://mysticc101.github.io/verse-edition-gestion/#entrega)** · [Descargar MP4](assets/entrega.mp4)
 
-<p align="center">
-  <a href="assets/01-kanban.webp"><img src="assets/01-kanban.webp" width="100%" alt="Tablero Kanban de producción de Verse Edition Gestión"></a>
-</p>
+## Arquitectura y pruebas
 
-> El código fuente es privado por ser un proyecto comercial. Este repositorio funciona como muestra visual y técnica autorizada por el cliente, con datos de demostración y contactos anonimizados.
+El cliente web en React, TypeScript y Vite consume una API REST en Fastify. La API valida permisos y revisiones antes de persistir cambios con Drizzle ORM y MySQL. Para sincronizar al equipo usa consultas de espera larga con un cursor de cambios.
 
----
+| Ejecución local | Resultado | Casos representativos |
+| --- | ---: | --- |
+| Interfaz · Playwright en Chrome, API simulada | 62 de 62 | Borradores en varias pestañas, comparación de versiones, navegación móvil y sesión caducada. |
+| Backend · Vitest, MySQL aislado | 120 de 120 | Autorización, escrituras concurrentes, publicación, revocación y recuperación de acceso. |
 
-## De qué trata
+[Cómo funcionan las decisiones y qué cubren las pruebas](DECISIONES.md)
 
-[**Verse Edition**](https://verseedition.com/) vende más de 180 animaciones, alertas, overlays y packs digitales para creadores en TikTok Live. Junto a mis compañeros de [**Ascent**](https://ascentcreate.com) construimos este panel para centralizar su operación: desde la llegada de interesados hasta la producción, entrega y seguimiento del equipo.
+## Equipo y alcance
 
-Me encargué del **frontend completo** y de **parte del backend** (endpoints de la API, lógica de negocio, permisos y pruebas) en ambos repositorios privados (`verse-gestion-web` y `verse-gestion-api`).
+Trabajé sobre la API base y la migración a TypeScript de Jamil. El resto del equipo de Ascent participó en la definición de flujos, la revisión de la experiencia, las pruebas y el despliegue.
 
-## Recorrido en video
+Este repositorio contiene el **caso de estudio público** y su página estática. El código del sistema de gestión es privado. Grabé la interfaz real en local con datos ficticios y respuestas de API simuladas. La demostración interactiva reproduce un caso concreto en el navegador. No accede a producción.
 
-- [Ver recorrido en PC (`assets/pc.mp4`)](assets/pc.mp4)
-- [Ver recorrido en celular (`assets/cel.mp4`)](assets/cel.mp4)
-
-## Capturas principales
-
-### Escritorio
-
-| Vista lista de producción | Entrega de archivos al cliente |
-|:---:|:---:|
-| [![Vista lista por etapas con códigos VE-xxx, prioridades y fechas](assets/02-lista.webp)](assets/02-lista.webp) | [![Pestaña de archivos con portada, fotos, videos y opción para compartir tarea](assets/04-archivos.webp)](assets/04-archivos.webp) |
-| Alterna entre Kanban y tabla filtrable con selección múltiple y exportación a Excel. | Fotos/videos (MP4/MOV), portada y control de entregas compartidas. |
-
-| Seguimiento comercial (mini-CRM) | Colaboradores y roles |
-|:---:|:---:|
-| [![Seguimiento comercial con estados, agenda de contacto e historial](assets/08-interesados.webp)](assets/08-interesados.webp) | [![Módulo de colaboradores con roles y carga del equipo](assets/09-equipo.webp)](assets/09-equipo.webp) |
-| Leads por estado, canal, próximo contacto e historial. | Roles, carga de trabajo, asignaciones y control de accesos. |
-
-### Celular
-
-| Kanban móvil | Calendario (`Mi día`) | Permisos por tablero | Papelera y *Deshacer* |
-|:---:|:---:|:---:|:---:|
-| [![Kanban móvil con barra inferior flotante](assets/11-movil-kanban.webp)](assets/11-movil-kanban.webp) | [![Calendario mensual en móvil](assets/12-movil-calendario.webp)](assets/12-movil-calendario.webp) | [![Alta de colaborador con permisos por tablero](assets/13-movil-permisos.webp)](assets/13-movil-permisos.webp) | [![Papelera de 30 días con restauración y deshacer](assets/16-movil-papelera.webp)](assets/16-movil-papelera.webp) |
-
-## Otras capacidades del sistema
-
-Estas capturas muestran solo una parte. La plataforma también incluye:
-
-- **Resolución de conflictos** cuando dos personas editan la misma tarea y guardado automático de borradores.
-- **Menciones (`@`)**, recordatorios automáticos con sonido, historial de cambios y versiones de entrega.
-- **Detección de interesados duplicados** y creación de tareas directamente desde ventas concretadas.
-- **Plantillas reutilizables**, duplicación y archivado de tableros, invitaciones por correo, atajos de teclado y reasignación de pendientes al desactivar un colaborador.
-
-## Stack técnico
-
-- **Frontend (`verse-gestion-web`):** React 19, TypeScript, Vite 8, Radix UI, Lucide React, `write-excel-file`, pruebas E2E con `node:test` y Playwright.
-- **Backend (`verse-gestion-api`):** Node.js 22+, Fastify 5, TypeScript, Drizzle ORM, MySQL (`mysql2`), Zod, Swagger/OpenAPI, Argon2, Helmet, `sharp`, `mp4box`, Nodemailer y Vitest.
-
-## Enlaces
-
-- [Verse Edition](https://verseedition.com/) · [Panel de gestión](https://gestion.verseedition.com/) · [Ascent](https://ascentcreate.com)
-- [GitHub](https://github.com/mysticc101) · [LinkedIn](https://www.linkedin.com/in/alejandro-c%C3%B3rdova-espinoza-79a4a7291)
+[Alejandro Córdova](https://github.com/mysticc101) · [Ascent](https://ascentcreate.com/) · [Verse Edition](https://verseedition.com/)
