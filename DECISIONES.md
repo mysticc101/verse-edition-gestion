@@ -1,6 +1,6 @@
 # Decisiones de ingeniería
 
-[Volver al proyecto](README.md) · [Abrir el recorrido](https://mysticc101.github.io/verse-edition-gestion/)
+[Volver al proyecto](README.md)
 
 ## Límites del sistema
 
@@ -28,7 +28,7 @@ La base del backend es trabajo del equipo. En mi parte del desarrollo, la decisi
 
 **Coste.** La interfaz necesita mantener la base y el borrador por separado. En campos compuestos, como una lista de subtareas, la elección puede afectar al campo entero. Es una resolución por campos, sin edición colaborativa carácter a carácter.
 
-[Probar un ejemplo con dos títulos](https://mysticc101.github.io/verse-edition-gestion/#prueba)
+[Ver la comparación](assets/conflicto.webp) · [Ver el resultado](assets/resultado.webp)
 
 ## 2. Actualizar el tablero sin desmontar el editor
 

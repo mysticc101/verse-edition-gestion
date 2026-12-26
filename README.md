@@ -1,59 +1,60 @@
-[![Verse Edition. Gestión de producción y entregas. Proyecto de Alejandro Córdova con Ascent.](assets/portada.png)](https://mysticc101.github.io/verse-edition-gestion/)
+[![Verse Edition · Plataforma de producción y entregas. Alejandro Córdova, equipo de Ascent.](assets/portada.png)](assets/produccion.webp)
 
 # Verse Edition · Gestión de producción y entregas
 
-**[Explorar la aplicación sin iniciar sesión](https://mysticc101.github.io/verse-edition-gestion/)** · [Probar la edición simultánea](https://mysticc101.github.io/verse-edition-gestion/#prueba) · [Decisiones técnicas](DECISIONES.md)
+[Vídeo de escritorio · 19 s](https://github.com/mysticc101/verse-edition-gestion/raw/refs/heads/main/assets/edicion.mp4) &nbsp; · &nbsp; [Vídeo móvil · 10 s](https://github.com/mysticc101/verse-edition-gestion/raw/refs/heads/main/assets/entrega.mp4) &nbsp; · &nbsp; [Decisiones técnicas](DECISIONES.md)
 
-Verse Edition produce piezas gráficas y animaciones para creadores. Una venta puede convertirse en una tarea, pasar por varios diseñadores y llegar al cliente en distintas versiones. El reto era mantener claro **quién está trabajando en cada pedido y qué versión aprobó el cliente**.
+Verse Edition crea animaciones y piezas gráficas para creadores de contenido. En Ascent desarrollamos una plataforma para que ventas, diseño y el cliente puedan seguir el mismo pedido, desde la primera consulta hasta la aprobación de una versión concreta.
 
-En el equipo de Ascent diseñé y desarrollé el frontend con **React y TypeScript**. Amplié la API con **Node.js, Fastify y MySQL** para resolver ediciones simultáneas, controlar accesos por tablero y separar archivos de trabajo de entregas publicadas.
+**Mi trabajo.** Diseñé y desarrollé el frontend en React y TypeScript. Amplié la API en Node.js y Fastify con permisos por tablero, resolución de ediciones simultáneas y publicación de entregas por versión.
 
-## Un problema que vale la pena probar
+## Del contacto al tablero
 
-Imagina que cambias el título de una tarea. Mientras escribes, otra persona modifica ese mismo título y añade instrucciones a la descripción. Si se guarda el formulario completo, alguien pierde su trabajo.
+En la ficha comercial, el equipo consulta el historial y programa el próximo contacto. Cuando gana una venta, puede crear la tarea desde la misma ficha. En producción, el tablero permite ver el avance y la lista facilita comparar fechas y responsables.
 
-Implementé una comparación entre el original, el borrador y la última revisión. El usuario elige el título y conserva las instrucciones del compañero. Estas son dos capturas de la misma operación.
+| Seguimiento comercial | Producción |
+| :--- | :--- |
+| [![Ficha comercial con la agenda de contactos y el historial](assets/seguimiento.webp)](assets/seguimiento.webp) | [![Tablero con las etapas de producción, responsables y archivos](assets/produccion.webp)](assets/produccion.webp) |
 
-| 1 · Elegir entre los títulos | 2 · Comprobar la descripción |
-| --- | --- |
-| [![La interfaz pregunta qué título conservar](assets/conflicto.webp)](assets/conflicto.webp) | [![La tarea conserva el título elegido y la indicación del equipo](assets/resultado.webp)](assets/resultado.webp) |
+[Ver las tareas en lista](assets/lista.webp) · [Abrir el calendario móvil](assets/calendario.webp) · [Consultar el registro y los permisos](assets/permisos.webp)
 
-**[Ver la edición en escritorio · 19 s](https://mysticc101.github.io/verse-edition-gestion/#prueba)** · [Descargar MP4](assets/edicion.mp4)
+## Dos personas editan la misma tarea
 
-## Del pedido a la entrega
+Mientras una persona cambia el título, otra modifica ese mismo título y añade una indicación. Guardar el formulario completo podría borrar parte del trabajo. Implementé una comparación entre el original, el borrador y la última revisión. **Solo se pide decidir sobre el título.** La indicación del equipo se conserva.
 
-| Etapa | Qué se puede comprobar |
-| --- | --- |
-| [Seguimiento comercial](assets/seguimiento.webp) | El equipo consulta el historial de cada interesado y puede crear una tarea al concretar una venta. |
-| [Tablero](assets/produccion.webp) y [lista](assets/lista.webp) | Las mismas tareas se pueden organizar por etapa o comparar por prioridad, responsable y fecha. |
-| [Trabajo en móvil](assets/movil.webp) | El tablero conserva el contexto de las columnas vecinas y permite cambiar de etapa con gestos táctiles. |
-| [Revisión del cliente](assets/revision.webp) | El destinatario accede a una versión publicada sin entrar en la cuenta del equipo. |
+| 1 · Elegir entre los dos títulos | 2 · Revisar el resultado |
+| :--- | :--- |
+| [![El editor elige su título para la portada](assets/conflicto.webp)](assets/conflicto.webp) | [![Se conserva la instrucción de incluir el logotipo en la esquina superior](assets/resultado.webp)](assets/resultado.webp) |
+
+[Descargar la grabación de escritorio · MP4, 1920 × 1080](https://github.com/mysticc101/verse-edition-gestion/raw/refs/heads/main/assets/edicion.mp4)
+
+## Qué recibe el cliente
+
+Separé los archivos de trabajo de la entrega publicada. El cliente puede aprobar esa versión o pedir cambios desde el teléfono. Si el equipo publica una versión nueva, la respuesta de una pestaña anterior no puede aprobarla por accidente.
 
 <p align="center">
-  <a href="assets/movil.webp"><img src="assets/movil.webp" alt="Tablero móvil" width="26%"></a>
+  <a href="assets/movil.webp"><img src="assets/movil.webp" alt="El equipo organiza las tareas en el tablero móvil" width="28%"></a>
   &nbsp;&nbsp;
-  <a href="assets/cliente.webp"><img src="assets/cliente.webp" alt="El cliente revisa la entrega" width="26%"></a>
+  <a href="assets/cliente.webp"><img src="assets/cliente.webp" alt="El cliente revisa el archivo publicado y decide si necesita cambios" width="28%"></a>
   &nbsp;&nbsp;
-  <a href="assets/aprobada.webp"><img src="assets/aprobada.webp" alt="La versión queda aprobada" width="26%"></a>
+  <a href="assets/aprobada.webp"><img src="assets/aprobada.webp" alt="Confirmación de la versión aprobada" width="28%"></a>
 </p>
 
-**[Ver la aprobación en móvil · 10 s](https://mysticc101.github.io/verse-edition-gestion/#entrega)** · [Descargar MP4](assets/entrega.mp4)
+[Descargar la grabación móvil · MP4, 1080 × 2160](https://github.com/mysticc101/verse-edition-gestion/raw/refs/heads/main/assets/entrega.mp4) · [Ver la entrega en escritorio](assets/revision.webp)
 
-## Arquitectura y pruebas
+## Arquitectura y comprobaciones
 
-El cliente web en React, TypeScript y Vite consume una API REST en Fastify. La API valida permisos y revisiones antes de persistir cambios con Drizzle ORM y MySQL. Para sincronizar al equipo usa consultas de espera larga con un cursor de cambios.
+El frontend en React, TypeScript y Vite consume una API REST en Fastify. El servidor comprueba permisos y revisiones antes de guardar los datos con Drizzle ORM y MySQL. Las consultas de espera larga permiten recibir avisos de cambios sin recargar el editor.
 
-| Ejecución local | Resultado | Casos representativos |
+| Pruebas locales | Resultado | Qué comprobé |
 | --- | ---: | --- |
-| Interfaz · Playwright en Chrome, API simulada | 62 de 62 | Borradores en varias pestañas, comparación de versiones, navegación móvil y sesión caducada. |
-| Backend · Vitest, MySQL aislado | 120 de 120 | Autorización, escrituras concurrentes, publicación, revocación y recuperación de acceso. |
+| Interfaz · Playwright y Chrome con API simulada | 62 de 62 | Borradores entre pestañas, conflictos, gestos móviles y caducidad de sesión. |
+| Backend · Vitest con MySQL aislado | 120 de 120 | Permisos, escrituras concurrentes, publicación y revocación de enlaces. |
 
-[Cómo funcionan las decisiones y qué cubren las pruebas](DECISIONES.md)
+[Leer las decisiones, sus límites y las pruebas que las respaldan](DECISIONES.md)
 
-## Equipo y alcance
+## Equipo y privacidad
 
-Trabajé sobre la API base y la migración a TypeScript de Jamil. El resto del equipo de Ascent participó en la definición de flujos, la revisión de la experiencia, las pruebas y el despliegue.
+Jamil desarrolló la base de la API y su migración a TypeScript. Trabajé sobre esa base con el equipo de Ascent, que participó en la definición de flujos, las pruebas y el despliegue.
 
-Este repositorio contiene el **caso de estudio público** y su página estática. El código del sistema de gestión es privado. Grabé la interfaz real en local con datos ficticios y respuestas de API simuladas. La demostración interactiva reproduce un caso concreto en el navegador. No accede a producción.
-
-[Alejandro Córdova](https://github.com/mysticc101) · [Ascent](https://ascentcreate.com/) · [Verse Edition](https://verseedition.com/)
+Este repositorio documenta un producto comercial de código privado. Preparé las capturas y los vídeos con la interfaz real ejecutada en local, datos ficticios y respuestas de API simuladas. El uso del material visual está autorizado.
